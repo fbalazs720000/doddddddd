@@ -270,21 +270,12 @@
       "<h3>" + hl(c.q, ms) + '</h3><div class="crumb"><span class="path">' + esc(c.t) + "</span></div></a>";
   }
 
-  function related(c) {
-    const qs = new Set(c._qt.concat(c._tt)); const as = new Set(c._at);
-    return D.cards.filter(o => o.id !== c.id).map(o => {
-      let s = o.t === c.t ? 1.2 : 0;
-      o._qt.forEach(w => { if (w.length > 3 && qs.has(w)) s += 2; });
-      let k = 0; o._at.forEach(w => { if (w.length > 4 && as.has(w)) k++; });
-      return { o, s: s + Math.min(3, k / 12) };
-    }).filter(x => x.s > 1.1).sort((a, b) => b.s - a.s).slice(0, 6).map(x => x.o);
-  }
   function cardView(r) {
     const c = BY[r.id];
     if (!c) return homeView();
     setView("card");
     if (r.q) { inp.value = r.q; clr.hidden = false; } else { inp.value = ""; clr.hidden = true; }
-    const d = DECK[c.d], rel = related(c);
+    const d = DECK[c.d];
     const sameTopic = D.cards.filter(x => x.t === c.t);
     const idx = sameTopic.findIndex(x => x.id === c.id), next = sameTopic[(idx + 1) % sameTopic.length];
     view.innerHTML =
@@ -294,7 +285,6 @@
       '<div class="card abody">' + c.h + "</div>" +
       '<div class="acts"><button class="btn" id="cp">🔗 Link másolása</button>' +
       (next && next.id !== c.id ? '<a class="btn" href="#/k/' + next.id + '">Következő a témakörben →</a>' : "") + "</div>" +
-      (rel.length ? '<section class="related"><h2>Kapcsolódó kérdések</h2>' + rel.map(o => '<a class="rel" href="#/k/' + o.id + (r.q ? "?q=" + encodeURIComponent(r.q) : "") + '">' + esc(o.q) + "<small>" + esc(o.t) + "</small></a>").join("") + "</section>" : "") +
       "</article>";
     $("#back").onclick = () => { if (backOK) history.back(); else go(resHash(r.q, r.q ? "" : c.t, "")); };
     $("#cp").onclick = e => { try { navigator.clipboard.writeText(location.href); e.target.textContent = "✓ Másolva"; setTimeout(() => (e.target.textContent = "🔗 Link másolása"), 1500); } catch (x) {} };
