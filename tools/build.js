@@ -21,7 +21,7 @@ const GREEK = {
 };
 const GREEK_NAME = { "α":"alfa","β":"béta","γ":"gamma","δ":"delta","ε":"epszilon","θ":"théta","λ":"lambda","ν":"nű","π":"pi",
   "ρ":"ró","σ":"szigma","τ":"tau","φ":"fi","ω":"omega","Δ":"delta","Γ":"gamma","Σ":"szumma","Ω":"ohm","µ":"mikro" };
-const OPS = { "·":"\\cdot","×":"\\times","=":"=","+":"+","<":"<",">":">","≈":"\\approx","≠":"\\neq","≥":"\\geq","≤":"\\leq",
+const OPS = { "·":"\\cdot","×":"\\times","=":"=","+":"+","<":"<",">":">","≈":"\\approx","≫":"\\gg","≪":"\\ll","≠":"\\neq","≥":"\\geq","≤":"\\leq",
   "⇒":"\\Rightarrow","→":"\\to","‖":"\\parallel","±":"\\pm","∫":"\\int","∞":"\\infty","∝":"\\propto","≅":"\\cong","~":"\\sim" };
 const FUNCS = { ln:"\\ln", lg:"\\lg", cos:"\\cos", sin:"\\sin", tan:"\\tan" };
 const ITALIC_WORDS = new Set(["RT", "zF", "AB"]);       // szorzatok: dőlt betűk
@@ -303,17 +303,28 @@ function searchExtra(s) {                 // görög betűk neve: "delta" is tal
 
 /* ---------- kimenet ---------- */
 const topics = {}; let fails = 0;
-const cards = src.cards.map(c => {
+const BUILD = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 12);   // pl. 202612091530
+const draw = JSON.parse(fs.readFileSync(path.join(ROOT, "data/draw-cards.json"), "utf8"));
+const decks = src.decks.concat([{ id: "rajz", name: "Rajzos kérdések", icon: "✏️" }]);
+const allSrc = src.cards.concat(draw);
+const cards = allSrc.map(c => {
   let h;
   try { h = answerHtml(c.a); } catch (e) { fails++; console.error("HIBA #" + c.id + ": " + e.message); h = "<p>" + esc(c.a) + "</p>"; }
   const plain = plainOf(c.a);
   topics[c.t] = (topics[c.t] || 0) + 1;
-  return { id: c.id, d: c.d, t: c.t, q: c.q, h, s: plain, x: searchExtra(c.q + " " + c.a) };
+  const o = { id: c.id, d: c.d, t: c.t, q: c.q, h, s: plain, x: searchExtra(c.q + " " + c.a) };
+  if (c.fig) {
+    o.fig = c.fig;
+    o.h = '<figure class="fig"><img src="' + c.fig + '" alt="' + esc(c.q).replace(/"/g, "&quot;") + ' – ábra" loading="lazy" decoding="async"></figure>' + h;
+    o.x += " rajz ábra";
+  }
+  return o;
 });
-const out = { decks: src.decks, topics: Object.keys(topics).map(t => ({ name: t, n: topics[t] })), cards };
+const out = { build: BUILD, decks, topics: Object.keys(topics).map(t => ({ name: t, n: topics[t] })), cards };
+fs.writeFileSync(path.join(ROOT, "version.json"), JSON.stringify({ build: BUILD }) + "\n");
 fs.writeFileSync(path.join(ROOT, "assets/data.js"), "window.DATA=" + JSON.stringify(out) + ";\n");
 console.log("kártya:", cards.length, "| témakör:", out.topics.length, "| hiba:", fails, "| data.js:", (fs.statSync(path.join(ROOT, "assets/data.js")).size / 1024).toFixed(0) + " KB");
 
 if (process.argv.includes("--dump")) {          // ellenőrzéshez: minden képlet LaTeX-ben
-  src.cards.forEach(c => spans(c.a).forEach(p => { if (p.f && !(p.f === "res" && isSentence(p.s))) console.log(c.id, p.f, "|", p.s, "=>", conv(p.s, p.f==="block")); }));
+  allSrc.forEach(c => spans(c.a).forEach(p => { if (p.f && !(p.f === "res" && isSentence(p.s))) console.log(c.id, p.f, "|", p.s, "=>", conv(p.s, p.f==="block")); }));
 }

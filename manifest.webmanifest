@@ -1,0 +1,15 @@
+{
+  "name": "Kérdéskereső – Orvosbiológiai méréstechnika",
+  "short_name": "Kérdéskereső",
+  "description": "NZH kérdések keresése, válaszokkal és rajzokkal.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2f6bff",
+  "lang": "hu",
+  "icons": [
+    { "src": "assets/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -105,6 +105,9 @@ main{max-width:900px;margin:0 auto;padding:0 20px 56px}
 .answer{padding-top:18px}
 .back{display:inline-flex;gap:6px;align-items:center;border:0;background:none;color:var(--link);padding:4px 0;font-size:14px}
 .answer h1{font-size:clamp(21px,3.6vw,28px);line-height:1.3;margin:10px 0 18px;font-weight:600;letter-spacing:-.01em}
+.fig{margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.fig img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
+.tag{display:inline-block;padding:0 7px;font-size:12px;line-height:18px;border-radius:9px;background:var(--chip,rgba(47,107,255,.12));color:var(--link)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .abody p{margin:0 0 .85em;overflow-wrap:anywhere}
 .abody p:last-child{margin-bottom:0}

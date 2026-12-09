@@ -1,0 +1,281 @@
+[
+ {
+  "id": 212,
+  "n": 12,
+  "d": "rajz",
+  "t": "Membrán, elektródok",
+  "q": "Rajzolja fel az elektród viselkedését leíró helyettesítő képet és ismertesse, mit modelleznek az egyes alkatelemek.",
+  "fig": "assets/figs/f12.svg",
+  "a": "**Elektród helyettesítő kép.** ¶ {{E_{hc}}}: a fél-cella potenciál (a fém és az elektrolit közötti egyensúlyi potenciál, kb. egyenfeszültség). ¶ {{R_{d} ‖ C_{d}}} párhuzamos tag: a fém–oldat határfelület. {{R_{d}}} az átlépési ellenállás (a töltésátlépés nehézsége), {{C_{d}}} a kettős réteg kapacitása (polarizáció). ¶ {{R_{s}}}: soros ellenállás, az elektrolit (gél, szövet) ellenállása. ¶ Kis frekvencián {{R_{d} + R_{s}}}, nagy frekvencián csak {{R_{s}}} látszik."
+ },
+ {
+  "id": 218,
+  "n": 18,
+  "d": "rajz",
+  "t": "Érzékelők, erősítők, biztonság",
+  "q": "Rajzolja le a FET-es erősítővel együtt tokozott elektródot. Milyen előnye és milyen hátránya van ennek a passzív elektródhoz képest?",
+  "fig": "assets/figs/f18.svg",
+  "a": "**Aktív elektród: az elektróddal együtt tokozott FET-es erősítő.** ¶ Alul a bőrre simuló Ag/AgCl korong (gélrétegen át érintkezik). Fölötte, ugyanabban a tokban van a FET-es impedanciaillesztő (source-követő): nagy bemeneti, kis kimeneti ellenállású fokozat. A tokból árnyékolt, háromeres kábel (táp, jel, föld) megy az erősítő felé. ¶ **Előny:** az elektród–bőr forrásimpedanciát már a helyén lecsökkenti, ezért kevésbé érzékeny a kábelmozgásra, a hálózati zavarra és a nagy elektródimpedanciára, jobb a jel/zaj viszony. ¶ **Hátrány:** tápellátás kell hozzá, drágább és nagyobb, a FET saját zajt és driftet visz be, a páciens közelébe aktív elektronika kerül (biztonsági kérdés)."
+ },
+ {
+  "id": 220,
+  "n": 20,
+  "d": "rajz",
+  "t": "Membrán, elektródok",
+  "q": "Rajzolja le az üveg mikroelektród felépítését.",
+  "fig": "assets/figs/f20.svg",
+  "a": "**Üveg mikroelektród.** ¶ Hosszú, a végén 1 µm alá (tipikusan 0,1–1 µm) kihúzott üvegkapilláris. Belsejét elektrolittal (pl. {{3 mol/l}} KCl) töltik fel, ebbe merül az Ag/AgCl vezető, amely a hátsó végén az erősítő bemenetére csatlakozik. ¶ A hegyét a sejtmembránon át a sejtbe szúrják, a másik bemenet az Ag/AgCl referenciaelektród a fürdőoldatban (a sejten kívül). ¶ A hegy nagyon vékony, ezért az elektród ellenállása nagy ({{10–100 MΩ}}), így nagy bemeneti ellenállású erősítő kell hozzá."
+ },
+ {
+  "id": 221,
+  "n": 21,
+  "d": "rajz",
+  "t": "Membrán, elektródok",
+  "q": "Rajzolja le a fém mikroelektród helyettesítő képét.",
+  "fig": "assets/figs/f21.svg",
+  "a": "**Fém mikroelektród helyettesítő képe.** ¶ {{E_{hc}}}: fél-cella potenciál. A hegy nagyon kicsi felületű, ezért a határfelületi {{R_{d} ‖ C_{d}}} impedancia nagy. {{R_{s}}}: a környező elektrolit ellenállása. ¶ A szigetelt száron és a kábelen szórt kapacitás ({{C_{sz}}}) van a föld felé, az erősítő bemenetét {{R_{be} ‖ C_{be}}} jellemzi. ¶ A nagy forrásimpedancia és a szórt kapacitások aluláteresztő szűrőt alkotnak, ezért a nagy impedanciájú hegyhez nagy bemeneti ellenállású, kis bemeneti kapacitású erősítő kell."
+ },
+ {
+  "id": 227,
+  "n": 27,
+  "d": "rajz",
+  "t": "Érzékelők, erősítők, biztonság",
+  "q": "Szögelfordulás mérésére potenciométeres érzékelőt használunk. Rajzolja fel, hogyan változik a kimeneti feszültség – szögelfordulás függvény ha a terhelő ellenállás nem hanyagolható el.",
+  "fig": "assets/figs/f27.svg",
+  "a": "**Potenciométeres szögérzékelő terhelés alatt.** ¶ Vízszintesen a relatív szögelfordulás ({{α/α_{max} = x}}), függőlegesen a kimeneti feszültség a tápfeszültség arányában. ¶ Terheletlenül ({{R_{L} → ∞}}) egyenes: [[U_{ki} = U_{be} · x]] Véges terhelő ellenállásnál a kimenet lefelé görbül, a karakterisztika nemlineáris: [[U_{ki} / U_{be} = x / (1 + (R_{p}/R_{L}) · x · (1 – x))]] ahol {{R_{p}}} a potenciométer teljes ellenállása. ¶ Minél kisebb az {{R_{L}/R_{p}}} arány, annál nagyobb az eltérés (a legnagyobb a skála közepe táján). Ezért {{R_{L} ≫ R_{p}}} kell, vagy nagy bemeneti ellenállású erősítő."
+ },
+ {
+  "id": 228,
+  "n": 28,
+  "d": "rajz",
+  "t": "Vérnyomás, légzés, áramlás",
+  "q": "Hogyan változik egy véres vérnyomásmérő katéterének átvitele – jellegre helyesen – a frekvencia függvényében? Hogyan változik ez meg, ha a katéterbe buborék kerül?",
+  "fig": "assets/figs/f28.svg",
+  "a": "**Véres vérnyomásmérő katéter átvitele.** ¶ A katéter–folyadékoszlop–szenzor rendszer másodrendű aluláteresztő, jellegre rezonanciacsúccsal. Kis frekvencián az átvitel 1 ({{0 dB}}), a sajátfrekvencia ({{f_{n}}}) közelében a csillapítástól függően csúcs van, fölötte meredeken ({{–40 dB/dekád}}) esik. ¶ **Buborék a katéterben:** növeli a rendszer összenyomhatóságát, a sajátfrekvencia lecsökken és a csillapítás is nő. A sávszélesség szűkebb lesz, a csúcs alacsonyabb frekvencián van, a nyomásgörbe elmosódik (az amplitúdó a magasabb harmonikusoknál csökken)."
+ },
+ {
+  "id": 233,
+  "n": 33,
+  "d": "rajz",
+  "t": "Érzékelők, erősítők, biztonság",
+  "q": "Rajzolja fel a közösjel elnyomás növelésére használt erősítő struktúrát, amelyiknél aktív testpotenciál meghajtást használnak.",
+  "fig": "assets/figs/f33.svg",
+  "a": "**Aktív testpotenciál-meghajtás (meghajtott jobb láb, DRL).** ¶ A két bemeneti elektród (RA, LA) jeléből két azonos {{R_{a}}} ellenállással képezzük az átlagot, ez a páciens közös jele. ¶ Az invertáló erősítő (A2, visszacsatolás {{R_{f}}}) ezt {{–R_{f}/R_{a}}}-szorosan felerősíti, és a kimenetét egy {{R_{o}}} védő ellenálláson át a jobb láb elektródára (RL) vezetjük. ¶ Így negatív visszacsatolás hat a testpotenciálra: a közös jel erősen lecsökken (a hurokerősítés arányában), a mérőerősítő bemenetén kisebb a közös jel. ¶ Az {{R_{o}}} korlátozza a páciensen átfolyó áramot (biztonság)."
+ },
+ {
+  "id": 235,
+  "n": 35,
+  "d": "rajz",
+  "t": "Érzékelők, erősítők, biztonság",
+  "q": "Rajzoljon fel egy galvanikus elválasztást megvalósító erősítőt.",
+  "fig": "assets/figs/f35.svg",
+  "a": "**Galvanikus elválasztást megvalósító (izolációs) erősítő.** ¶ A függőleges szaggatott vonal a galvanikus szigetelési határ. A páciens oldali bemeneti erősítő jelét modulátor viszi át a határon (transzformátoron vagy optocsatolón át: fény vagy váltakozó mágneses tér formájában, vezetékes kapcsolat nincs), a másik oldalon demodulátor állítja vissza az eredeti jelet. ¶ A páciens oldali tápot is leválasztott DC/DC átalakító adja (transzformátor + egyenirányító). ¶ Így a páciensen át nem záródhat hálózati áram: a szivárgóáram a {{µA}} tartományban marad."
+ },
+ {
+  "id": 236,
+  "n": 36,
+  "d": "rajz",
+  "t": "Érzékelők, erősítők, biztonság",
+  "q": "Rajzoljon fel egy neminvertáló alapkapcsolást, amelynek erősítése 12.",
+  "fig": "assets/figs/f36.svg",
+  "a": "**Neminvertáló alapkapcsolás, erősítés 12.** ¶ A bemeneti jel ({{U_{be}}}) a műveleti erősítő neminvertáló (+) bemenetére kerül. A kimenetről az {{R_{2}}} ellenállás megy vissza az invertáló (–) bemenetre, onnan az {{R_{1}}} ellenállás a földre. [[A = U_{ki} / U_{be} = 1 + R_{2} / R_{1} = 12]] ezért {{R_{2} = 11 · R_{1}}}. Példa: {{R_{1} = 10 kΩ}}, {{R_{2} = 110 kΩ}}. ¶ A bemeneti ellenállás ideálisan végtelen, a kimeneti ellenállás ideálisan nulla."
+ },
+ {
+  "id": 237,
+  "n": 37,
+  "d": "rajz",
+  "t": "Érzékelők, erősítők, biztonság",
+  "q": "Rajzoljon fel egy invertáló alapkapcsolást, amelynek erősítése -20.",
+  "fig": "assets/figs/f37.svg",
+  "a": "**Invertáló alapkapcsolás, erősítés –20.** ¶ A bemeneti jel {{R_{1}}}-en keresztül az invertáló (–) bemenetre kerül, a neminvertáló (+) bemenet földelt. A kimenetről az {{R_{2}}} visszacsatoló ellenállás megy az invertáló bemenetre. [[A = U_{ki} / U_{be} = –R_{2} / R_{1} = –20]] ezért {{R_{2} = 20 · R_{1}}}. Példa: {{R_{1} = 10 kΩ}}, {{R_{2} = 200 kΩ}}. ¶ Az invertáló bemenet virtuális föld, a bemeneti ellenállás {{R_{1}}}."
+ },
+ {
+  "id": 238,
+  "n": 38,
+  "d": "rajz",
+  "t": "Érzékelők, erősítők, biztonság",
+  "q": "Passzív alkatelemek felhasználásával rajzoljon fel egy aluláteresztő szűrőt. Rajzolja fel jellegre helyesen a szűrő átvitelének BODE diagramját.",
+  "fig": "assets/figs/f38.svg",
+  "a": "**Passzív RC aluláteresztő szűrő és Bode diagramja.** ¶ Felül az RC aluláteresztő kapcsolás: a bemenet R-en át megy a kimenetre, a kimenet és a föld közé C kondenzátor van kötve. ¶ A Bode diagram a törésponti körfrekvenciáig ({{ω_{0} = 1/(R · C)}}) 0 dB-es sík szakasz, utána {{–20 dB/dekád}} meredekségű lejtő. ¶ A töréspontban az átvitel {{–3 dB}} (0,707-szeres), a fázis {{–45°}}, nagy frekvencián a fázis {{–90°}}-hoz tart."
+ },
+ {
+  "id": 240,
+  "n": 40,
+  "d": "rajz",
+  "t": "Érzékelők, erősítők, biztonság",
+  "q": "Rajzoljon fel egy aluláteresztő szűrőt, amely egy ellenállásból és egy kondenzátorból áll. Írja fel a szűrő átvitelét az „s” komplex frekvencia függvényében.",
+  "fig": "assets/figs/f40.svg",
+  "a": "**RC aluláteresztő szűrő.** ¶ R sorosan van a bemenet és a kimenet között, C a kimenet és a föld között. Feszültségosztóként: [[A(s) = U_{ki} / U_{be} = (1/(s · C)) / (R + 1/(s · C)) = 1 / (1 + s · R · C) = 1 / (1 + s/ω_{0})]] ahol {{ω_{0} = 1/(R · C)}}. ¶ Egyenfeszültségen ({{s = 0}}) az átvitel 1, nagy frekvencián 0-hoz tart. A törésponti frekvencia {{f_{0} = 1/(2π · R · C)}}."
+ },
+ {
+  "id": 241,
+  "n": 41,
+  "d": "rajz",
+  "t": "Érzékelők, erősítők, biztonság",
+  "q": "Rajzoljon fel egy felüláteresztő szűrőt, amely egy ellenállásból és egy kondenzátorból áll. Írja fel a szűrő átvitelét az „s” komplex frekvencia függvényében.",
+  "fig": "assets/figs/f41.svg",
+  "a": "**RC felüláteresztő szűrő.** ¶ C sorosan van a bemenet és a kimenet között, R a kimenet és a föld között. Feszültségosztóként: [[A(s) = U_{ki} / U_{be} = R / (R + 1/(s · C)) = (s · R · C) / (1 + s · R · C) = (s/ω_{0}) / (1 + s/ω_{0})]] ahol {{ω_{0} = 1/(R · C)}}. ¶ Egyenfeszültségen az átvitel 0 (a C elválasztja az egyenszintet), nagy frekvencián 1. A {{–3 dB}}-es törésponti frekvencia {{f_{0} = 1/(2π · R · C)}}."
+ },
+ {
+  "id": 242,
+  "n": 42,
+  "d": "rajz",
+  "t": "Érzékelők, erősítők, biztonság",
+  "q": "Rajzoljon fel egy ellenállásokból álló feszültségosztót, amely a bemeneti feszültséget negyedére osztja le.",
+  "fig": "assets/figs/f42.svg",
+  "a": "**Feszültségosztó, amely a bemenetet negyedére osztja.** ¶ Két ellenállás soros kapcsolása: a felső {{R_{1}}} a bemenet és a kimenet között, az alsó {{R_{2}}} a kimenet és a föld között. [[U_{ki} / U_{be} = R_{2} / (R_{1} + R_{2}) = 1/4]] ezért {{R_{1} = 3 · R_{2}}}. Példa: {{R_{1} = 30 kΩ}}, {{R_{2} = 10 kΩ}}. ¶ Ez terheletlen kimenetre igaz, a terhelés (a kimenetre kötött ellenállás) az osztást csökkenti."
+ },
+ {
+  "id": 243,
+  "n": 43,
+  "d": "rajz",
+  "t": "Érzékelők, erősítők, biztonság",
+  "q": "Rajzoljon fel egy egy műveleti erősítős mérőerősítőt, amelynek szimmetrikus erősítése 5.",
+  "fig": "assets/figs/f43.svg",
+  "a": "**Egy műveleti erősítős mérőerősítő, szimmetrikus erősítés 5.** ¶ Az {{U_{1}}} jel {{R_{1}}}-en át az invertáló, az {{U_{2}}} jel {{R_{3}}}-on át a neminvertáló bemenetre kerül. {{R_{2}}} a kimenetről visszacsatol az invertáló bemenetre, {{R_{4}}} a neminvertáló bemenetet a földre köti. ¶ Ha {{R_{3}/R_{4} = R_{1}/R_{2}}}, akkor [[U_{ki} = (R_{2} / R_{1}) · (U_{2} – U_{1})]] vagyis a kimenet csak a két bemenet különbségétől függ. A szimmetrikus erősítés {{A_{d} = R_{2}/R_{1} = 5}}, pl. {{R_{1} = R_{3} = 10 kΩ}}, {{R_{2} = R_{4} = 50 kΩ}}."
+ },
+ {
+  "id": 244,
+  "n": 44,
+  "d": "rajz",
+  "t": "Érzékelők, erősítők, biztonság",
+  "q": "Rajzoljon fel egy három műveleti erősítős mérőerősítőt.",
+  "fig": "assets/figs/f44.svg",
+  "a": "**Három műveleti erősítős mérőerősítő.** ¶ Az A1 és A2 erősítő a bemeneti fokozat: az {{U_{1}}} és {{U_{2}}} jel közvetlenül a neminvertáló bemenetekre kerül (nagy bemeneti ellenállás). A két invertáló bemenet között az {{R_{B}}} erősítésállító ellenállás van, az {{R_{A}}} ellenállások visszacsatolnak. ¶ Az A3 differenciaerősítő ({{R_{D}}}, {{R_{F}}}) a két kimenet különbségét képezi. Szimmetrikus erősítés: [[A_{d} = (1 + 2 · R_{A} / R_{B}) · (R_{F} / R_{D})]] ¶ A közös jelet a bemeneti fokozat csak 1-szeresen erősíti, ezért a közösjel-elnyomás nagy."
+ },
+ {
+  "id": 250,
+  "n": 50,
+  "d": "rajz",
+  "t": "Képalkotás, ultrahang",
+  "q": "Rajzolja fel az ultrahang adó/vevő felépítését.",
+  "fig": "assets/figs/f50.svg",
+  "a": "**Ultrahang adó/vevő (impulzus-visszhang elv).** ¶ Az időzítő (órajel) vezérli az impulzusgenerátort, amely rövid, nagyfeszültségű gerjesztő impulzust ad a piezoelektromos fejre. A fej ultrahang-impulzust sugároz a szövetbe, a határfelületekről visszaverődő visszhangot ugyanaz a fej veszi, és feszültséggé alakítja. ¶ Az adó/vevő kapcsoló védi a vevőt az adó nagy impulzusától. A vevő fokozat (előerősítő, mélységfüggő erősítés (TGC), detektor/burkoló) a visszhangot kijelezhető jellé alakítja. ¶ A mélység a visszhang késleltetéséből számolható: [[d = c · t / 2]] ahol {{c ≈ 1540 m/s}} lágy szövetben."
+ },
+ {
+  "id": 263,
+  "n": 63,
+  "d": "rajz",
+  "t": "EKG",
+  "q": "Rajzolja fel egy EKG készülék egy csatornájának blokkvázlatát.",
+  "fig": "assets/figs/f63.svg",
+  "a": "**EKG készülék egy csatornájának blokkvázlata.** ¶ A bőrre kerülő elektródok jele védő- és bemeneti szűrő áramkörön (defibrillátor-védelem, RF szűrő) át a mérőerősítőre kerül, amely a különbségi jelet erősíti és a közös jelet elnyomja. ¶ Utána a felüláteresztő szűrő ({{0,05 Hz}}) a drifteket és az elektródpotenciált vágja le, a főerősítő és az aluláteresztő szűrő (kb. {{100–150 Hz}}) a sávot korlátozza, a mélyvágó ({{50 Hz}}) a hálózati zajt csökkenti. ¶ Az izolációs fokozat választja le a páciens oldalt, majd az A/D átalakító és a feldolgozó/kijelző következik. A jobb láb meghajtó (DRL) kör a testpotenciált aktívan szabályozza (közösjel-elnyomás)."
+ },
+ {
+  "id": 270,
+  "n": 70,
+  "d": "rajz",
+  "t": "EKG",
+  "q": "Rajzoljon fel egy EKG időfüggvényt, amelyben extraszisztole van.",
+  "fig": "assets/figs/f70.svg",
+  "a": "**EKG kamrai extraszisztoléval (VES).** ¶ A normál ütések szabályosak: P hullám, keskeny QRS, T hullám. ¶ Az extraszisztolé (VES) korán jön, a megelőző T hullámra ül rá, előtte nincs P hullám, a QRS szélesebb és torzabb (a kamrából induló ingerület lassabban terjed), a T hullám ellentétes irányú. ¶ Utána kompenzációs szünet következik: a két normál ütés közötti idő a VES-sel együtt kb. két normál RR távolság."
+ },
+ {
+  "id": 271,
+  "n": 71,
+  "d": "rajz",
+  "t": "EKG",
+  "q": "Rajzolja fel jellegre helyesen, hogyan torzíthatja el az EKG jelet a légzés.",
+  "fig": "assets/figs/f71.svg",
+  "a": "**A légzés hatása az EKG-jelre.** ¶ Felül az ideális EKG, alatta az a jel, amelyet a légzés torzít. Két hatás van: ¶ (1) Az alapvonal lassan, a légzés ritmusában (kb. {{0,2–0,3 Hz}}) ingadozik (kontaktus- és elektródmozgás, impedanciaváltozás). ¶ (2) Az R hullám amplitúdója is a légzéssel modulálódik (a szív helyzete és a mellkas vezetőképessége változik). ¶ A hatás a felüláteresztő szűrővel (kb. {{0,5 Hz}} alatt) csökkenthető. A diagnosztikus EKG-n ezért {{0,05 Hz}}-es határ kell, hogy az ST-szakasz ne torzuljon."
+ },
+ {
+  "id": 307,
+  "n": 107,
+  "d": "rajz",
+  "t": "Vérnyomás, légzés, áramlás",
+  "q": "Rajzoljon fel egy tipikus artériás nyomásgörbét. Adja meg, hogyan számítható az artériás középnyomás.",
+  "fig": "assets/figs/f107.svg",
+  "a": "**Tipikus artériás nyomásgörbe és az artériás középnyomás.** ¶ A görbe a szisztolés csúcsig (kb. {{120 mmHg}}) gyorsan emelkedik, majd lassan esik a diasztolés minimumig (kb. {{80 mmHg}}). A lefutó szakaszon van a dikrotikus incisura (az aortabillentyű zárása), utána kis másodlagos emelkedés. ¶ A szisztolés–diasztolés különbség a pulzusnyomás (kb. {{40 mmHg}}). ¶ Az artériás középnyomás a görbe időbeli átlaga, becslése: [[MAP ≈ P_{dia} + (P_{szisz} – P_{dia}) / 3 ≈ 80 + 13 ≈ 93 mmHg]]"
+ },
+ {
+  "id": 309,
+  "n": 109,
+  "d": "rajz",
+  "t": "Vérnyomás, légzés, áramlás",
+  "q": "Rajzolja fel a nyugalmi légzésre jellemző térfogat-idő függvényt és jelölje be a lényeges térfogat értékeket.",
+  "fig": "assets/figs/f109.svg",
+  "a": "**Nyugalmi légzés térfogat–idő függvénye (spirogram).** ¶ A hullámzó rész a nyugalmi légzés: a légzési térfogat (TV, kb. {{0,5 l}}). Mélyebb belégzéssel a TV fölé a belégzési tartalék (IRV) érhető el, mélyebb kilégzéssel a TV alá a kilégzési tartalék (ERV). A maradék térfogat (RV) nem fújható ki, ezért a spirométer nem mutatja. ¶ Összetett értékek: [[VC = IRV + TV + ERV]] [[IC = TV + IRV]] [[FRC = ERV + RV]] [[TLC = VC + RV]] ¶ Tipikus felnőtt értékek (becslés): {{TV ≈ 0,5 l}}, {{IRV ≈ 3 l}}, {{ERV ≈ 1,2 l}}, {{RV ≈ 1,2 l}}."
+ },
+ {
+  "id": 310,
+  "n": 110,
+  "d": "rajz",
+  "t": "Vérnyomás, légzés, áramlás",
+  "q": "Rajzoljon fel egy normál légzéskor felvett áramlási sebesség - térfogat hurokgörbét.",
+  "fig": "assets/figs/f110.svg",
+  "a": "**Normál légzéskor felvett áramlási sebesség–térfogat hurok.** ¶ Vízszintesen a tüdőtérfogat (belégzés felé nő), függőlegesen az áramlási sebesség: kilégzés a pozitív, belégzés a negatív ág. Nyugalmi légzésnél a hurok kicsi, a TLC és RV közötti tartomány közepén (a FRC körül) fut. ¶ Szaggatott vonallal az erőltetett manőver burkológörbéje: a kilégzési ág hirtelen csúcsáramlásra (PEF) ugrik, majd a térfogat csökkenésével lineárisan esik, a belégzési ág félkör alakú. ¶ A hurok alakja elzáródásos vagy restriktív betegségben jellegzetesen torzul."
+ },
+ {
+  "id": 321,
+  "n": 121,
+  "d": "rajz",
+  "t": "Vérnyomás, légzés, áramlás",
+  "q": "Rajzolja fel, hogyan csökken normális és rossz keveredést mutató tüdőben a nitrogén koncentráció, ha a paciens 100 %-os oxigént lélegzik be.",
+  "fig": "assets/figs/f121.svg",
+  "a": "**N₂ kimosás 100% O₂ belégzésnél: normális és rossz keveredés.** ¶ A beteg 100%-os oxigént lélegez be, a kilégzett nitrogénkoncentráció (félig logaritmikus skálán) légzésenként csökken. ¶ **Jól kevert (normális) tüdő:** a kimosás egyetlen exponenciális, egyenes a logaritmikus tengelyen, kb. 7–10 légzés alatt 2% alá esik. ¶ **Egyenetlen szellőzésű (rossz keveredésű) tüdő:** a jól szellőzött területek gyorsan kimosódnak, a rosszul szellőzöttek lassan, ezért a görbe két (vagy több) exponenciálisból áll: meredek kezdet, majd lapos, elhúzódó farok, a 2%-ot csak sok légzés után éri el."
+ },
+ {
+  "id": 322,
+  "n": 122,
+  "d": "rajz",
+  "t": "Vérnyomás, légzés, áramlás",
+  "q": "Rajzolja fel a nitrogén koncentráció tipikus változását, ha a paciens 100 %-os oxigén belégzés után egyetlen kilégzést végez.",
+  "fig": "assets/figs/f122.svg",
+  "a": "**Egy légzéses N₂ teszt: kilégzett N₂ a térfogat függvényében.** ¶ Vízszintesen a kilégzett térfogat, függőlegesen a kilégzett N₂ koncentráció. ¶ **I. fázis:** a holttér gáza (tiszta O₂), N₂ ≈ 0. ¶ **II. fázis:** a holttér és az alveoláris gáz keveréke, a koncentráció meredeken emelkedik. ¶ **III. fázis:** alveoláris plató, enyhén emelkedő (az egyenetlen szellőzés miatt: ez a „plató meredekség”). ¶ **IV. fázis:** a kis légutak záródása miatt újra meredeken emelkedik, a zárási térfogat kezdete. ¶ A holttér a II. fázis alatti területek egyenlősége alapján (Fowler módszer) határozható meg."
+ },
+ {
+  "id": 323,
+  "n": 123,
+  "d": "rajz",
+  "t": "Vérnyomás, légzés, áramlás",
+  "q": "Hogyan történik a végtagok pletizmográfiás vizsgálata? Rajzolja fel a tipikus mért jeleket.",
+  "fig": "assets/figs/f123.svg",
+  "a": "**Végtag (vénás elzárásos) pletizmográfia és a mért jelek.** ¶ A végtagra a szívszint fölött mérőmandzsetta (vagy higanyos/impedancia/levegős pletizmográf) kerül, a kar/láb proximális részén pedig elzáró mandzsetta. Az elzáró mandzsettát gyorsan kb. {{40–50 mmHg}}-re fújják (vénás elzárás: az artériás beáramlás megmarad, a vénás kiáramlás megszűnik). ¶ A végtag térfogata lineárisan nő, a meredekség az artériás véráramlás ({{ml/100 ml szövet/perc}}). Később a vénás nyomás eléri a mandzsetta nyomását, a térfogat telítődik. ¶ A leeresztés után a térfogat gyorsan visszaesik (vénás kiáramlás). Az átfogó jelen a szívverés ütemében pulzáló kis hullámok vannak."
+ },
+ {
+  "id": 326,
+  "n": 126,
+  "d": "rajz",
+  "t": "Labor, oximetria, defibrillátor",
+  "q": "Ismertesse egy EKG/légzés kombinált őrző modul felépítését.",
+  "fig": "assets/figs/f126.svg",
+  "a": "**EKG/légzés kombinált őrző modul.** ¶ A páciensre három elektród kerül (RA, LA, LL). Az EKG ág a szokásos mérőerősítős csatorna (sáv: {{0,05–150 Hz}}). ¶ A légzés mérése impedancia-pneumográfiával történik: egy nagyfrekvenciás (kb. {{50–100 kHz}}), kis amplitúdójú (néhány tíz–száz {{µA}}) áramot vezetünk át a mellkason ugyanazon az elektródpáron. A légzéssel változó mellkasi impedancia ezt az áramot amplitúdómodulálja, a demodulátor kinyeri a lassú ({{0,1–1 Hz}}) légzésjelet. ¶ Az EKG-t és a légzésjelet frekvenciaszűrők választják szét. A közös izolációs fokozat és a feldolgozó/riasztó egység után kerül a jel a kijelzőre."
+ },
+ {
+  "id": 330,
+  "n": 130,
+  "d": "rajz",
+  "t": "Labor, oximetria, defibrillátor",
+  "q": "Rajzoljon fel egy hangintenzitás - frekvencia diagramot a hallásküszöb és a fájdalomküszöb jellegre helyes feltüntetésével.",
+  "fig": "assets/figs/f130.svg",
+  "a": "**Hangintenzitás–frekvencia diagram: hallásküszöb és fájdalomküszöb.** ¶ Vízszintesen a frekvencia (logaritmikus skála, {{20 Hz}} – {{16 kHz}}), függőlegesen a hangnyomásszint dB-ben (SPL). ¶ A hallásküszöb U alakú: a legérzékenyebb tartomány {{1–5 kHz}} körül van (itt kb. {{0 dB}}, a minimum kb. {{3–4 kHz}}-nél még kicsit negatív), alacsony és nagyon magas frekvencián a küszöb sok tíz dB-lel magasabb. ¶ A fájdalomküszöb kb. {{120–130 dB}} körül, majdnem frekvenciafüggetlen. A két görbe között van a hallástartomány. A görbe alakja az átlagos fiatal normál halló fülre vonatkozó közelítés (becslés)."
+ },
+ {
+  "id": 342,
+  "n": 142,
+  "d": "rajz",
+  "t": "Labor, oximetria, defibrillátor",
+  "q": "Rajzolja fel egy dc-defibrillátor áramköri modelljét és az általa előállított jelalakot.",
+  "fig": "assets/figs/f142.svg",
+  "a": "**DC-defibrillátor áramköri modellje és jelalakja.** ¶ Felül az áramköri modell: a nagyfeszültségű DC tápegység az S1 kapcsolón át feltölti a C tárolókondenzátort (kb. {{20–50 µF}}), majd S1 nyit, S2 zár, és a C az L tekercsen keresztül a páciens ({{R_{L} ≈ 50 Ω}}) ellenállásán sül ki. ¶ Alul a testen mérhető feszültség: csillapított szinusz jellegű impulzus (RLC kör), kb. {{10 ms}} hosszú, {{2 kV}} körüli csúccsal (133. dia). ¶ Az L simítja az impulzust, és a ritmuszavar megszüntetéséhez szükséges energiát (kb. {{200–360 J}}) egyetlen rövid lökésben viszi be."
+ },
+ {
+  "id": 355,
+  "n": 155,
+  "d": "rajz",
+  "t": "Mozgás, IKG",
+  "q": "Mit nevezünk „pálcika diagram”-nak? Rajzoljon fel egyet.",
+  "fig": "assets/figs/f155.svg",
+  "a": "**Pálcika diagram (stick figure) mozgáselemzésben.** ¶ A test szegmenseit egyenes szakaszokkal, az ízületeket pontokkal ábrázolja: a mozgásrögzítő rendszer által mért marker-pozíciókat (csípő, térd, boka, lábujj, váll, fej) köti össze. ¶ Az egymás után felvett képkockák pálcikaalakjait egymás mellé rajzolva a mozgás (itt a járás egy ciklusa) szemléletesen látható, és a szögek, sebességek a szakaszok helyzetéből számolhatók."
+ },
+ {
+  "id": 368,
+  "n": 168,
+  "d": "rajz",
+  "t": "EEG, EMG, ingerlés",
+  "q": "Hogyan lehet egyetlen sejt, egy motoros egység vagy egy teljes izom aktivitását mérni? Rajzolja fel, milyen jelalakokat kapunk ezen vizsgálatok során.",
+  "fig": "assets/figs/f168.svg",
+  "a": "**Izomaktivitás mérése: egy sejt, egy motoros egység, a teljes izom.** ¶ **Egy sejt (felül):** intracellulárisan, mikroelektróddal: nyugalmi potenciál kb. {{–80 mV}}, az akciós potenciál csúcsa {{+30 mV}} körül. ¶ **Egy motoros egység (középen):** tűelektródás EMG-vel: az azonos idegrosthoz tartozó izomrostok akciós potenciáljainak összege (MUAP), kb. {{0,5–5 mV}}, {{5–10 ms}} hosszú, hármas fázisú, szabályos időközökkel ismétlődik. ¶ **Teljes izom (alul):** felszíni EMG-vel: sok motoros egység jele összegződik, így interferenciamintázat keletkezik (véletlenszerű, kb. {{0,1–5 mV}}), amplitúdója az erő növekedésével nő."
+ }
+]

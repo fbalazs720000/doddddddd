@@ -5,7 +5,7 @@
   const D = window.DATA, $ = s => document.querySelector(s);
   const app = $("#app"), view = $("#view"), inp = $("#q"), sug = $("#sug"), clr = $("#clr"), sf = $("#sf");
   const DECK = {}; D.decks.forEach(d => (DECK[d.id] = d));
-  const DECK_SHORT = { rovid: "Rövid", szamolas: "Számolás", leiro: "Leíró" };
+  const DECK_SHORT = { rovid: "Rövid", szamolas: "Számolás", leiro: "Leíró", rajz: "Rajz" };
   const BY = {}; D.cards.forEach(c => (BY[c.id] = c));
 
   /* ---------- szövegkezelés ---------- */
@@ -267,7 +267,7 @@
   }
   function item(c, ms, r) {
     return '<a class="res-item" href="#/k/' + c.id + (r.q ? "?q=" + encodeURIComponent(r.q) : "") + '">' +
-      "<h3>" + hl(c.q, ms) + '</h3><div class="crumb"><span class="path">' + esc(c.t) + "</span></div></a>";
+      "<h3>" + hl(c.q, ms) + '</h3><div class="crumb"><span class="path">' + esc(c.t) + "</span>" + (c.fig ? '<span class="tag">✏️ rajz</span>' : "") + "</div></a>";
   }
 
   function cardView(r) {
@@ -367,6 +367,23 @@
   });
 
   
+  /* ---------- automatikus frissítés: minden megnyitáskor / előtérbe lépéskor megnézi, van-e újabb verzió ---------- */
+  function checkUpdate() {
+    if (!navigator.onLine) return;
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(v => {
+      if (v && v.build && D.build && v.build !== D.build) {
+        let n = 0; try { n = +sessionStorage.getItem("kk-rl") || 0; sessionStorage.setItem("kk-rl", String(n + 1)); } catch (e) {}
+        if (n < 2) location.reload();
+      } else { try { sessionStorage.removeItem("kk-rl"); } catch (e) {} }
+    }).catch(() => {});
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkUpdate(); });
+  window.addEventListener("pageshow", e => { if (e.persisted) checkUpdate(); });
+  checkUpdate();
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").then(reg => { try { reg.update(); } catch (e) {} }).catch(() => {});
+  }
+
   onRoute();
   if (route.v === "home") inp.focus({ preventScroll: true });
 })();
