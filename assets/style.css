@@ -137,3 +137,13 @@ footer{max-width:900px;margin:0 auto;padding:18px 20px 40px;color:var(--muted);f
   .fb .katex{font-size:1.08em}
 }
 @media print{.bar,.acts,.related,footer,.back{display:none}.card{border:0;box-shadow:none}}
+
+/* letisztult találati lista: csak kérdés + témakör */
+.res-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.res-item:last-child{border-bottom:0}
+.res-item h3{font-size:18px;margin:0 0 3px;font-weight:500}
+.res-item .crumb{margin:0;font-size:13px}
+.stat{margin:14px 0 0}
+.home-wrap{padding-top:34px}
+.home-wrap .chips{gap:10px}
+.home-wrap .chip{padding:9px 16px;font-size:15px}

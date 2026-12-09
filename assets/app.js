@@ -95,7 +95,7 @@
     const toks = tokensOf(f);
     const alts = toks.map(t => {
       const a = [{ t, w: 1 }];
-      synOf(t).forEach(s => a.push({ t: s, w: 0.8 }));
+      synOf(t).forEach(s => a.push({ t: s, w: 0.25 }));
       return a;
     });
     return { f, toks, alts };
@@ -192,7 +192,7 @@
   }
 
   /* ---------- állapot / útvonal ---------- */
-  let route = { v: "home" }, shown = 10;
+  let route = { v: "home" }, shown = 15;
   function parseHash() {
     const h = location.hash.replace(/^#/, "") || "/";
     const [path, qs] = h.split("?"); const sp = new URLSearchParams(qs || "");
@@ -225,12 +225,8 @@
   function setView(v) { app.dataset.view = v; }
   function homeView() {
     setView("home"); inp.value = ""; clr.hidden = true;
-    const tries = ["Fick-törvény", "nyúlásmérő", "defibrillátor energia", "pulzoximetria", "EKG elvezetések", "Doppler", "mikrosokk", "mintavételezés"];
-    view.innerHTML =
-      '<div class="home-wrap"><h2>Témakörök</h2><div class="chips">' +
-      D.topics.map(t => '<a class="chip" href="' + resHash("", t.name, "") + '">' + esc(t.name) + ' <small>' + t.n + '</small></a>').join("") +
-      '</div><h2>Próbáld ki</h2><div class="chips try">' +
-      tries.map(t => '<a class="chip" href="' + resHash(t, "", "") + '">' + icoSearch + " " + esc(t) + "</a>").join("") + "</div></div>";
+    view.innerHTML = '<div class="home-wrap"><div class="chips">' +
+      D.topics.map(t => '<a class="chip" href="' + resHash("", t.name, "") + '">' + esc(t.name) + ' <small>' + t.n + "</small></a>").join("") + "</div></div>";
     document.title = "Kérdéskereső – Orvosbiológiai méréstechnika";
   }
 
@@ -247,14 +243,7 @@
     if (!r.q.trim()) list.sort((a, b) => a.c.d.localeCompare(b.c.d) || a.c.id - b.c.id);
     const ms_t = Math.max(1, Math.round(performance.now() - t0)) / 1000;
 
-    let h = '<div class="tools" role="tablist">' +
-      tab("", "Mind", all.filter(x => !r.t || x.c.t === r.t).length, r) +
-      D.decks.map(d => tab(d.id, d.icon + " " + (DECK_SHORT[d.id] || d.name), byDeck[d.id] || 0, r)).join("") + "</div>";
-    const tl = Object.keys(byTopic).sort((a, b) => byTopic[b] - byTopic[a]);
-    if (tl.length > 1 || r.t) {
-      h += '<div class="topics">' + (r.t ? '<a class="chip on" href="' + resHash(r.q, "", r.d) + '">' + esc(r.t) + ' ✕</a>' :
-        tl.map(t => '<a class="chip" href="' + resHash(r.q, t, r.d) + '">' + esc(t) + " <small>" + byTopic[t] + "</small></a>").join("")) + "</div>";
-    }
+    let h = r.t ? '<div class="topics"><a class="chip on" href="' + resHash(r.q, "", "") + '">' + esc(r.t) + ' ✕</a></div>' : "";
     if (!list.length) {
       const dym = r.q.trim() ? didYouMean(r.q) : "";
       h += '<div class="empty"><h2>Nincs találat' + (r.q ? ' erre: „' + esc(r.q) + '”' : "") + "</h2>" +
@@ -262,7 +251,7 @@
         "<p>Próbálj rövidebb vagy általánosabb kifejezést, vagy válassz témakört.</p>" +
         '<div class="chips">' + D.topics.map(t => '<a class="chip" href="' + resHash("", t.name, "") + '">' + esc(t.name) + "</a>").join("") + "</div></div>";
     } else {
-      h += '<div class="stat">' + (r.q.trim() ? "Kb. " : "") + list.length + " találat" + (r.q.trim() ? " (" + ms_t.toFixed(3).replace(".", ",") + " mp)" : "") + (r.t && !r.q.trim() ? " – " + esc(r.t) : "") + "</div>";
+      h += '<div class="stat">' + list.length + " találat" + "</div>";
       if (relaxed) h += '<div class="notice">Nincs olyan kérdés, amelyben minden keresőszó szerepel – ezek a leginkább hasonlók.</div>';
       if (r.q.trim()) { const dym = didYouMean(r.q); if (dym && list.length < 3) h += '<div class="notice">Úgy értetted: <a href="' + resHash(dym, r.t, r.d) + '"><b>' + esc(dym) + "</b></a>?</div>"; }
       h += '<div id="list">' + list.slice(0, shown).map(x => item(x.c, ms, r)).join("") + "</div>";
@@ -270,17 +259,15 @@
     }
     view.innerHTML = h;
     const more = $("#more");
-    if (more) more.onclick = () => { shown += 10; resultsView(r); };
+    if (more) more.onclick = () => { shown += 15; resultsView(r); };
     document.title = (r.q || r.t || "Keresés") + " – Kérdéskereső";
   }
   function tab(id, label, n, r) {
     return '<a class="tab' + (r.d === id ? " on" : "") + '" role="tab" href="' + resHash(r.q, r.t, id) + '">' + label + " <small>" + n + "</small></a>";
   }
   function item(c, ms, r) {
-    const d = DECK[c.d];
     return '<a class="res-item" href="#/k/' + c.id + (r.q ? "?q=" + encodeURIComponent(r.q) : "") + '">' +
-      '<div class="crumb"><span class="path">' + esc(c.t) + " › " + d.icon + " " + esc(DECK_SHORT[c.d] || d.name) + "</span>" + (c._hasF ? '<span class="tag">∑ képlet</span>' : "") + "</div>" +
-      "<h3>" + hl(c.q, ms) + '</h3><div class="snip">' + snippet(c, ms) + "</div></a>";
+      "<h3>" + hl(c.q, ms) + '</h3><div class="crumb"><span class="path">' + esc(c.t) + "</span></div></a>";
   }
 
   function related(c) {
@@ -318,7 +305,7 @@
   let backOK = false;                     // volt-e az oldalon belüli navigáció (history.back biztonságos)
   function onRoute() {
     const prev = route; route = parseHash();
-    if (route.v === "res" && (prev.v !== "res" || prev.q !== route.q || prev.t !== route.t)) shown = 10;
+    if (route.v === "res" && (prev.v !== "res" || prev.q !== route.q || prev.t !== route.t)) shown = 15;
     if (route.v === "res") resultsView(route); else if (route.v === "card") cardView(route); else homeView();
     if (route.v !== "card") window.scrollTo(0, 0);
     closeSug();
@@ -384,7 +371,7 @@
   document.addEventListener("click", e => { if (!e.target.closest(".search")) closeSug(); });
   sf.addEventListener("submit", e => { e.preventDefault(); submit(); });
   clr.addEventListener("click", () => { inp.value = ""; clr.hidden = true; inp.focus(); renderSug(); });
-  $("#rnd").addEventListener("click", () => { const c = D.cards[Math.floor(Math.random() * D.cards.length)]; go("#/k/" + c.id); });
+  if ($("#rnd")) $("#rnd").addEventListener("click", () => { const c = D.cards[Math.floor(Math.random() * D.cards.length)]; go("#/k/" + c.id); });
   document.addEventListener("keydown", e => {
     if (e.key === "/" && document.activeElement !== inp && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); inp.focus(); inp.select(); }
   });
@@ -394,7 +381,7 @@
     try { localStorage.setItem("kk-theme", nx); } catch (e) {}
   });
 
-  $("#foot").textContent = D.cards.length + " kérdés · " + D.topics.length + " témakör · a keresés a böngésződben fut, nincs szerver. Tipp: a „/” gomb a keresőmezőre ugrik.";
+  
   onRoute();
   if (route.v === "home") inp.focus({ preventScroll: true });
 })();
