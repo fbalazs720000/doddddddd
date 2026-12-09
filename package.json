@@ -1,0 +1,7 @@
+{
+  "name": "kerdeskereso",
+  "private": true,
+  "description": "Kérdéskereső – Orvosbiológiai méréstechnika (statikus oldal, KaTeX képletekkel)",
+  "scripts": { "build": "node tools/build.js" },
+  "dependencies": { "katex": "^0.19.1" }
+}
