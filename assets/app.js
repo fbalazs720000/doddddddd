@@ -276,18 +276,13 @@
     setView("card");
     if (r.q) { inp.value = r.q; clr.hidden = false; } else { inp.value = ""; clr.hidden = true; }
     const d = DECK[c.d];
-    const sameTopic = D.cards.filter(x => x.t === c.t);
-    const idx = sameTopic.findIndex(x => x.id === c.id), next = sameTopic[(idx + 1) % sameTopic.length];
     view.innerHTML =
       '<article class="answer"><button class="back" id="back">← Vissza a találatokhoz</button>' +
       '<div class="crumb" style="margin-top:8px"><a class="path" href="' + resHash("", c.t, "") + '">' + esc(c.t) + "</a> › <span>" + d.icon + " " + esc(d.name) + "</span></div>" +
       "<h1>" + esc(c.q) + "</h1>" +
       '<div class="card abody">' + c.h + "</div>" +
-      '<div class="acts"><button class="btn" id="cp">🔗 Link másolása</button>' +
-      (next && next.id !== c.id ? '<a class="btn" href="#/k/' + next.id + '">Következő a témakörben →</a>' : "") + "</div>" +
       "</article>";
     $("#back").onclick = () => { if (backOK) history.back(); else go(resHash(r.q, r.q ? "" : c.t, "")); };
-    $("#cp").onclick = e => { try { navigator.clipboard.writeText(location.href); e.target.textContent = "✓ Másolva"; setTimeout(() => (e.target.textContent = "🔗 Link másolása"), 1500); } catch (x) {} };
     document.title = c.q + " – Kérdéskereső";
     window.scrollTo(0, 0);
   }
